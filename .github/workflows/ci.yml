@@ -20,8 +20,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
-      - run: uvx ruff@0.6.9 check .
-      - run: uvx ruff@0.6.9 format --check .
+      # One number, and it is the one in pyproject's dev extra. Renovate bumped
+      # that extra to 0.17.7 while these two stayed at 0.6.9, so the comment
+      # claiming "one number governs local and CI" was false for a fortnight.
+      - run: uvx ruff@0.17.7 check .
+      - run: uvx ruff@0.17.7 format --check .
 
   test-offline:
     name: offline suite (py ${{ matrix.python-version }})
