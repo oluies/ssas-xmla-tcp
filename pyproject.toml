@@ -33,6 +33,13 @@ packages = ["src/ssas_xmla"]
 [tool.ruff]
 line-length = 100
 src = ["src", "tests"]
+# Ruff formats Python code blocks inside Markdown from 0.17 onwards, which 0.6.9
+# did not. The docs site's samples are written to be read -- a deliberately
+# compact import list, comments aligned down a column -- and the formatter
+# explodes them: one 15-name import became 17 lines. The code in website/ is
+# illustrative prose, checked by `docs-build.yml` and by hand, so the formatter
+# governs the package and the tests and leaves the documentation alone.
+extend-exclude = ["website/**/*.md"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
